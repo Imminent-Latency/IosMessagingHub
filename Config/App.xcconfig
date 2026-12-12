@@ -1,0 +1,10 @@
+// Non-secret build configuration. CI overrides these on the xcodebuild
+// command line (the release workflow derives team, bundle ID and profile
+// name from the provisioning profile held in GitHub secrets).
+
+HUB_BUNDLE_ID = com.example.hubcompanion
+HUB_TEAM_ID =
+HUB_PROFILE_NAME =
+
+MARKETING_VERSION = 0.1.0
+CURRENT_PROJECT_VERSION = 1
