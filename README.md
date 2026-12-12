@@ -24,6 +24,17 @@ Actions macOS runner, so everything can be edited from any machine.
 | `Config/` | Info.plist, entitlements, non-secret build settings |
 | `.github/workflows/ci.yml` | Every push: HubKit tests + unsigned simulator build |
 | `.github/workflows/release.yml` | Manual: signed IPA, optional TestFlight upload |
+| `.doctrack/` | Knowledge graph: features, components, decisions, interfaces, guides |
+| `AGENTS.md`, `CLAUDE.md`, `.agents/skills/` | Instructions and skills for coding agents |
+
+## Project knowledge base
+
+Architecture, design decisions and contracts are documented in `.doctrack/`,
+an [Obsidian](https://obsidian.md) vault maintained with
+[doctrack](https://github.com/liamstar97/doctrack). Start at
+`.doctrack/_project.md`, or open the folder as a vault in Obsidian to browse
+the graph. Coding agents get their instructions from `AGENTS.md`
+(`CLAUDE.md` points to it) and the doctrack skill in `.agents/skills/doctrack/`.
 
 ## Hub contract (assumed, adjust to match the server)
 
