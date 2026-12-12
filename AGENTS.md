@@ -19,15 +19,17 @@ replies come back as notifications that are sent only after confirmation.
   Actions secrets (see `README.md`).
 - **Hub contract**: tool names and argument shapes are in `HubToolNames`
   (`Packages/HubKit/Sources/HubKit/HubClient.swift`) and must match the hub server.
+- **Doctrack notes for this repo**: the Claude Code `SessionStart` hook runs
+  `.doctrack/hooks/session-start.sh`, which installs the `doctrack` CLI when it
+  is missing (set `DOCTRACK_SKIP_INSTALL=1` to opt out); without it, work from
+  the vault files directly. doctrack's symbol index does not parse Swift, so
+  rely on `files:` frontmatter and the `_project.md` File Registry, and register
+  new source files there.
 
 <!-- doctrack:start -->
 ## Doctrack
 
 This project maintains a codebase knowledge graph in `.doctrack/` (Obsidian vault).
-The `doctrack` CLI may be missing in a fresh session; install it with
-`curl -fsSL https://raw.githubusercontent.com/liamstar97/doctrack/main/install.sh | sh`
-or work from the vault files directly. Its symbol index does not parse Swift, so
-rely on the `files:` frontmatter and File Registry rather than symbol matches.
 
 ### Before writing code
 1. Read `.doctrack/_project.md` for project layout and feature/component map.
@@ -37,8 +39,7 @@ rely on the `files:` frontmatter and File Registry rather than symbol matches.
 ### After modifying code
 1. Run `doctrack impact <file>` to identify affected vault notes.
 2. Update impacted feature/component notes, interfaces, or decision records and refresh `last_updated`.
-3. Register new source files in the `_project.md` File Registry.
-4. Rename notes safely with `doctrack mv <old> <new>` and verify with `doctrack validate --all`.
+3. Rename notes safely with `doctrack mv <old> <new>` and verify with `doctrack validate --all`.
 
 ### CLI
 - `doctrack coverage` — vault stats and undocumented files
