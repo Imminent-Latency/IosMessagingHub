@@ -127,6 +127,10 @@ One-time setup (requires the paid Apple Developer Program):
 
 ## Notes
 
+- The repository uses SHA-256 object ids. `actions/checkout` doesn't support
+  that, so both workflows check out with plain `git` instead. Clone with
+  Git 2.42 or later.
+
 - `Config/Info.plist` allows plain-HTTP loads because the hub is reached
   inside the Tailscale tunnel. Remove `NSAppTransportSecurity` if the hub is
   served over HTTPS (for example with `tailscale serve`).

@@ -25,7 +25,22 @@ jobs:
     env:
       HAS_ASC_KEY: ${{ secrets.ASC_KEY_ID != '' && secrets.ASC_ISSUER_ID != '' && secrets.ASC_PRIVATE_KEY_BASE64 != '' }}
     steps:
-      - uses: actions/checkout@v4
+      # actions/checkout can't fetch from a SHA-256 repository (it creates a
+      # SHA-1 one and fetches the 64-character commit id, which never matches),
+      # so check out by hand in whichever format the commit id implies.
+      - name: Check out
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [ ${#GITHUB_SHA} -eq 64 ]; then FORMAT=sha256; else FORMAT=sha1; fi
+          git init -q --object-format="$FORMAT" .
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          AUTH=$(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')
+          git -c http.extraheader="AUTHORIZATION: basic $AUTH" \
+            fetch -q --no-tags --depth=1 origin "$GITHUB_SHA"
+          git checkout -q --detach FETCH_HEAD
+          git log -1 --format='%H %s'
 
       - name: Select Xcode
         env:
